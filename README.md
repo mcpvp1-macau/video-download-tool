@@ -19,6 +19,22 @@
 - 移除本版本界面中的购买、续费、激活和推广入口。
 - 保留本地回环接口的 Bearer 身份验证，不包含任何用户令牌或登录凭据。
 
+## 下载与安装
+
+如果只想使用应用，不需要下载源码，请前往 **[v0.15.11 Release](https://github.com/mcpvp1-macau/video-download-tool/releases/tag/v0.15.11)** 下载 `Video-Download-Tool-0.15.11-arm64.dmg`。
+
+运行要求：
+
+- macOS ARM64（Apple 芯片）；当前未提供 Intel、Windows 或 Linux 安装包。
+- Python 3.12，并确保 `python3` 在 PATH 中。可通过 `python3 --version` 检查，也可通过 `DOUYIN_PY` 环境变量指定兼容的 Python 3.12 解释器。
+- 抖音、TikTok 和 YouTube 的下载能力还需要在应用内准备第三方插件，平台规则与网络环境可能影响可用性。
+
+安装步骤：
+
+1. 打开 DMG，将“视频下载工具”拖入“应用程序”。
+2. 从“应用程序”启动。首次启动需要阅读并确认使用协议。
+3. 当前安装包使用 ad-hoc 签名，未经过 Apple 公证；如系统提示无法验证开发者，请确认发布页提供的 SHA-256 后，在 Finder 中右键应用并选择“打开”。
+
 ## 仓库内容
 
 ```text
