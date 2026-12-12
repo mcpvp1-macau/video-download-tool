@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.CURRENT_VERSIONS = exports.retryPendingOnStartup = exports.recordFeatureGate = exports.recordInitial = exports.getSnapshot = exports.registerConsentIpc = void 0;
+var ipc_1 = require("./ipc");
+Object.defineProperty(exports, "registerConsentIpc", { enumerable: true, get: function () { return ipc_1.registerConsentIpc; } });
+var recorder_1 = require("./recorder");
+Object.defineProperty(exports, "getSnapshot", { enumerable: true, get: function () { return recorder_1.getSnapshot; } });
+Object.defineProperty(exports, "recordInitial", { enumerable: true, get: function () { return recorder_1.recordInitial; } });
+Object.defineProperty(exports, "recordFeatureGate", { enumerable: true, get: function () { return recorder_1.recordFeatureGate; } });
+Object.defineProperty(exports, "retryPendingOnStartup", { enumerable: true, get: function () { return recorder_1.retryPendingOnStartup; } });
+var versions_1 = require("./versions");
+Object.defineProperty(exports, "CURRENT_VERSIONS", { enumerable: true, get: function () { return versions_1.CURRENT_VERSIONS; } });

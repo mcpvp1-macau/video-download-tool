@@ -1,0 +1,1 @@
+import{r as c}from"./styles-iON4_R7f.js";import{u as a}from"./useDebouncedValue-Biz6obmC.js";const i=200;function d(t,u){const o=a(u,i);return c.useMemo(()=>{const e=o.trim().toLowerCase();return e===""?t:t.filter(r=>{const n=(r.title??"").toLowerCase(),s=(r.author_nickname??"").toLowerCase();return n.includes(e)||s.includes(e)})},[t,o])}export{d as u};

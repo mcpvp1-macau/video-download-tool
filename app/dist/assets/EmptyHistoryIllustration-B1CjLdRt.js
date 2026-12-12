@@ -1,0 +1,1 @@
+import{j as s}from"./styles-iON4_R7f.js";import{ca as e}from"./main-BaTcK_Oz.js";function n({size:t=160,className:r="",palette:o}){return s.jsx(e,{scene:"empty-history",size:t,className:r,palette:o})}export{n as E};
