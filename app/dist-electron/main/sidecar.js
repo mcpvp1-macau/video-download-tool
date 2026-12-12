@@ -337,7 +337,9 @@ function runPythonFallback(env, configPath) {
     const openSourceRoot = node_path_1.default.join(process.resourcesPath, 'open-source');
     const modulesRoot = node_path_1.default.join(openSourceRoot, 'pyz');
     const internalRoot = node_path_1.default.join(sidecarPlatformRoot(), 'douyin-dl-sidecar', '_internal');
-    const py = process.env.DOUYIN_PY || defaultPythonCommand();
+    const embeddedPython = node_path_1.default.join(sidecarPlatformRoot(), 'douyin-dl-sidecar', 'embedded-python');
+    const useEmbeddedPython = !process.env.DOUYIN_PY && node_fs_1.default.existsSync(embeddedPython);
+    const py = process.env.DOUYIN_PY || (useEmbeddedPython ? embeddedPython : defaultPythonCommand());
     return (0, node_child_process_1.spawn)(py, [
         node_path_1.default.join(openSourceRoot, 'open_source_sidecar.py'),
         '--serve',
@@ -351,6 +353,7 @@ function runPythonFallback(env, configPath) {
         windowsHide: true,
         env: {
             ...env,
+            ...(useEmbeddedPython ? { PYTHONHOME: internalRoot } : {}),
             PYTHONPATH: [openSourceRoot, modulesRoot, internalRoot].join(node_path_1.default.delimiter),
         },
     });

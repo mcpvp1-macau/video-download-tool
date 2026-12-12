@@ -26,7 +26,7 @@
 运行要求：
 
 - macOS ARM64（Apple 芯片）；当前未提供 Intel、Windows 或 Linux 安装包。
-- Python 3.12，并确保 `python3` 在 PATH 中。可通过 `python3 --version` 检查，也可通过 `DOUYIN_PY` 环境变量指定兼容的 Python 3.12 解释器。
+- 应用已内置 Python 3.12 运行环境，无需另外安装 Python。
 - 抖音、TikTok 和 YouTube 的下载能力还需要在应用内准备第三方插件，平台规则与网络环境可能影响可用性。
 
 安装步骤：
@@ -46,17 +46,25 @@ app/
   package.json                  Node.js 依赖清单
 resources/                      可编辑的图标源图
 scripts/make_icon.py            使用 Pillow 绘制图标的脚本
+scripts/embedded-python.c       内置 Python 启动器源码
+scripts/build_embedded_python.py  针对应用内运行库编译启动器
 ```
 
 这是供代码审查和继续开发使用的**源码快照**，不是可直接安装的完整发行包。仓库不包含上游安装包、Electron 二进制、`app.asar`、原生 sidecar 运行库、服务模块目录 `pyz`、第三方下载插件或用户数据。
 
-继续开发时，需要在遵守上游权利和适用许可证的前提下，自行准备匹配的上游资源及运行环境。Node.js 依赖见 `app/package.json`；本地 Python 服务可通过 `DOUYIN_PY` 指定解释器。
+继续开发时，需要在遵守上游权利和适用许可证的前提下，自行准备匹配的上游资源及运行环境。Node.js 依赖见 `app/package.json`。安装包默认使用内置 Python；开发调试时可通过 `DOUYIN_PY` 指定其他兼容解释器。
 
 图标重新生成：
 
 ```bash
 python -m pip install Pillow
 python scripts/make_icon.py
+```
+
+重新编译内置 Python 启动器（仅开发需要，运行安装包不需要）：
+
+```bash
+python scripts/build_embedded_python.py '/path/Video Download Tool.app'
 ```
 
 ## 数据与隐私
